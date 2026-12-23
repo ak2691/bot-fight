@@ -37,7 +37,7 @@
 
 .tg-title { margin: .125rem 0 0; color: #e6edf3; font: 700 1.25rem/1.2 "Chakra Petch", system-ui, sans-serif; }
 
-.tg-card__count { padding-top: .125rem; color: #8b98a5; font: 600 11px "Chakra Petch", system-ui, sans-serif; }
+.tg-card__count { padding-top: .125rem; color: var(--text-muted, #8b98a5); font: 600 11px "Chakra Petch", system-ui, sans-serif; }
 
 .tg-minimize {
   display: grid;
@@ -84,7 +84,7 @@
 .tg-btn:disabled { cursor: not-allowed; opacity: .4; }
 .tg-btn:focus-visible { outline: 2px solid #9ce5ed; outline-offset: 2px; }
 .tg-btn--back { display: grid; width: 3rem; flex: none; place-items: center; background: #2a343b; border-bottom-color: #1a2126; }
-.tg-btn--next { flex: 1; background: #2a9cc4; border-bottom-color: #1d6f8a; }
+.tg-btn--next { flex: 1; background: #1e7fa2; border-bottom-color: #155a70; }
 
 /* Minimized pill: fixed max width so it never grows into the arena. */
 .tg-pill {
@@ -111,7 +111,7 @@
 
 .tg-pill:hover { border-color: #3aa6c9; }
 .tg-pill__name { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tg-pill__count { flex: none; color: #8b98a5; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tg-pill__count { flex: none; color: var(--text-muted, #8b98a5); font-weight: 600; font-variant-numeric: tabular-nums; }
 .tg-pill__icon { width: 1rem; height: 1rem; flex: none; color: #5fd4f0; }
 .tg-dock .tg-pill { position: static; }
 
@@ -138,7 +138,7 @@
 .tutorial-node-visual--graph { padding: 0; }
 .tutorial-graph-frame { position: relative; overflow: hidden; border-radius: .5rem; background: #171b20; }
 .tutorial-graph-canvas { position: relative; pointer-events: none; user-select: none; }
-.tutorial-node-visual__caption { margin: 0; padding: .5rem .75rem; color: #8b98a5; font-size: 12px; line-height: 1.4; }
+.tutorial-node-visual__caption { margin: 0; padding: .5rem .75rem; color: var(--text-muted, #8b98a5); font-size: 12px; line-height: 1.4; }
 
 /* ---------- Stacked layouts and phones (same breakpoint as the arena strip layout) ---------- */
 .tg-fab { display: none; }
@@ -162,7 +162,7 @@
     border: 0;
     border-bottom: 3px solid #1d6f8a;
     border-radius: 50%;
-    background: #2a9cc4;
+    background: #1e7fa2;
     color: #fff;
     box-shadow: 0 10px 28px rgba(0, 0, 0, .5);
     cursor: pointer;

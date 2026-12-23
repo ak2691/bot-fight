@@ -191,7 +191,7 @@ export function AbilityModal({
         <button
             type="button"
             onClick={() => onTestAbility(ability)}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border-b-[3px] border-[#1f6b3f] bg-[#2fa866] px-5 font-display text-sm font-bold text-white hover:bg-[#38bd74] max-sm:w-full"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border-b-[3px] border-[#185230] bg-[#247f4d] px-5 font-display text-sm font-bold text-white hover:bg-[#268350] max-sm:w-full"
         >
             <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true"><path d="M8 5v14l11-7Z" /></svg>
             Test in practice

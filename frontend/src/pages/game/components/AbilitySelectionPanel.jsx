@@ -251,7 +251,7 @@ export default function AbilitySelectionPanel({
                                 type="button"
                                 onClick={onLockLoadout}
                                 disabled={submitting || playerLocked || normalized.abilities.length > MAX_EQUIPPED_ABILITIES}
-                                className="inline-flex min-h-11 min-w-36 items-center justify-center gap-2 rounded-xl border-b-[3px] border-[#1f6b3f] bg-[#2fa866] px-6 font-display text-base font-bold text-white hover:bg-[#38bd74] disabled:cursor-not-allowed disabled:border-[#1a2026] disabled:bg-[#1b232a] disabled:text-slate-400 sm:min-h-12 sm:min-w-44"
+                                className="inline-flex min-h-11 min-w-36 items-center justify-center gap-2 rounded-xl border-b-[3px] border-[#185230] bg-[#247f4d] px-6 font-display text-base font-bold text-white hover:bg-[#268350] disabled:cursor-not-allowed disabled:border-[#1a2026] disabled:bg-[#1b232a] disabled:text-slate-400 sm:min-h-12 sm:min-w-44"
                             >
                                 <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
                                 {lockLabel}

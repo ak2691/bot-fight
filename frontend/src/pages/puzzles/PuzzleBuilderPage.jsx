@@ -446,7 +446,7 @@ function SwitchRow({ label, helper, checked, onChange }) {
                 aria-checked={checked}
                 aria-label={label}
                 onClick={() => onChange(!checked)}
-                className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${checked ? "bg-[#2088ac]" : "bg-[#262c33]"}`}
+                className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${checked ? "bg-[#1d7b9c]" : "bg-[#262c33]"}`}
             >
                 <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all ${checked ? "left-[22px]" : "left-0.5"}`} />
             </button>
@@ -559,7 +559,7 @@ function PuzzleBuilderControls({ draft, setDraft, steps, dirty, onSavePuzzle, is
             </section>
 
             <div>
-                <button type="button" disabled={isSaving} onClick={onSavePuzzle} className="flex min-h-12 w-full items-center justify-center rounded-xl border-b-[3px] border-[#1f6b3f] bg-[#2fa866] font-display text-base font-bold text-white hover:bg-[#38bd74] disabled:cursor-wait disabled:opacity-60">
+                <button type="button" disabled={isSaving} onClick={onSavePuzzle} className="flex min-h-12 w-full items-center justify-center rounded-xl border-b-[3px] border-[#185230] bg-[#247f4d] font-display text-base font-bold text-white hover:bg-[#268350] disabled:cursor-wait disabled:opacity-60">
                     {isSaving ? (isEditing ? "UPDATING..." : "SAVING...") : (isEditing ? "UPDATE PUZZLE" : "SAVE PUZZLE")}
                 </button>
                 <p className={`mt-1.5 text-center text-[11px] ${dirty ? "text-amber-300" : "text-slate-500"}`} role="status">{dirty ? "Unsaved changes" : "All changes saved"}</p>

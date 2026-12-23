@@ -67,7 +67,7 @@ export default function ErrorPanel({
                     <button
                         type="button"
                         onClick={onPrimary}
-                        className="min-h-11 rounded-xl border-b-[3px] border-[#0f5f78] bg-[#2088ac] px-5 font-display text-sm font-bold text-white hover:brightness-110"
+                        className="min-h-11 rounded-xl border-b-[3px] border-[#0f5f78] bg-[#1d7b9c] px-5 font-display text-sm font-bold text-white hover:brightness-110"
                     >
                         {primaryLabel}
                     </button>

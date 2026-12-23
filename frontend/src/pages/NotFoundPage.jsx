@@ -29,7 +29,7 @@ export default function NotFoundPage() {
                 </p>
                 <Link
                     to={isAuthenticated ? "/home" : "/login"}
-                    className="mt-2 inline-flex min-h-11 items-center rounded-xl border-b-[3px] border-[#0f5f78] bg-[#2088ac] px-6 font-display text-sm font-bold text-white hover:brightness-110"
+                    className="mt-2 inline-flex min-h-11 items-center rounded-xl border-b-[3px] border-[#0f5f78] bg-[#1d7b9c] px-6 font-display text-sm font-bold text-white hover:brightness-110"
                 >
                     GO HOME
                 </Link>

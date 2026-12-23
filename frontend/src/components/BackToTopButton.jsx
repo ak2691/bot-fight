@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { prefersReducedMotion } from "../accessibility/preferences.js";
 
 const SHOW_AFTER_PX = 600;
 
@@ -14,8 +15,7 @@ export default function BackToTopButton() {
     }, []);
 
     const scrollToTop = () => {
-        const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
     };
 
     return (

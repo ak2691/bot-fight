@@ -224,7 +224,7 @@ export default function ArenaSetup({
                         <Stepper value={Math.round(localDraft.initialElapsedMs / 1000)} min={0} max={maxElapsedSeconds} unit=" s" onChange={updateElapsed} ariaLabel="Arena elapsed time in seconds" />
                     </div>
 
-                    <SectionLabel>Starting positions <span className="font-normal normal-case text-slate-600">&middot; drag bots on the map</span></SectionLabel>
+                    <SectionLabel>Starting positions <span className="font-normal normal-case text-slate-400">&middot; drag bots on the map</span></SectionLabel>
                     <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                         <StartingMap bots={bots} selectedIndex={selectedBotIndex} onSelect={setSelectedIndex} onMove={moveBot} />
                         <div className="min-w-0 space-y-2">
@@ -256,7 +256,7 @@ export default function ArenaSetup({
 
                 <footer className="flex items-center justify-end gap-2 border-t border-[#262c33] px-5 py-3">
                     <button type="button" onClick={onClose} className="min-h-10 rounded-lg border border-[#2d353c] bg-[#12181d] px-5 text-sm font-semibold text-slate-200 hover:border-slate-500">Cancel</button>
-                    <button type="button" onClick={() => onApply(localDraft)} className="min-h-10 rounded-lg border-b-[3px] border-[#0f5f78] bg-[#2088ac] px-6 font-display text-sm font-bold text-white hover:brightness-110">APPLY</button>
+                    <button type="button" onClick={() => onApply(localDraft)} className="min-h-10 rounded-lg border-b-[3px] border-[#0f5f78] bg-[#1d7b9c] px-6 font-display text-sm font-bold text-white hover:brightness-110">APPLY</button>
                 </footer>
             </section>
         </div>

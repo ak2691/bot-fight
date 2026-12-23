@@ -118,7 +118,7 @@ export default function AppNavbar({ account = false, currentPage = null, onHome 
     return (
         <div className={`app-navbar-slot ${inPageFlow ? "app-navbar-slot--in-page-flow" : ""}`}>
         <header ref={navbarRef} className={`app-navbar relative z-10 flex min-h-[72px] flex-shrink-0 items-center justify-between gap-3 border-b border-slate-600/80 bg-[#0e1a22] px-5 font-interface text-slate-100 sm:px-8 ${isCharcoalPage ? "app-navbar--charcoal-page" : ""} ${inPageFlow ? "app-navbar--in-page-flow" : ""} ${isHidden ? "app-navbar--hidden" : ""}`}>
-            <button type="button" onClick={() => onHome ? onHome() : navigate("/home")} className="app-brand-link app-navbar-control flex h-12 items-center justify-center gap-2 px-0" aria-label="Go to home">
+            <button type="button" onClick={() => onHome ? onHome() : navigate("/home")} className="app-brand-link app-navbar-control flex h-12 items-center justify-center gap-2 px-0" aria-label="Bot Fight home">
                 <BotLogo className="h-12 w-12 object-contain" />
                 <span className="nb-wordmark" aria-hidden="true"><span className="nb-wordmark__bot home-title-bot">BOT</span><span className="nb-wordmark__fight home-title-fight">FIGHT</span></span>
             </button>
@@ -205,7 +205,7 @@ export default function AppNavbar({ account = false, currentPage = null, onHome 
                                     </svg>
                                 </button>
                             )}
-                            <button type="button" onClick={() => navigate("/profile")} aria-current={profileActive ? "page" : undefined} className="app-navbar-control app-navbar-profile nb-profile flex min-h-11 min-w-0 items-center gap-2 px-2 py-1 text-sm font-bold text-slate-200" aria-label={`Open ${username}'s profile`}>
+                            <button type="button" onClick={() => navigate("/profile")} aria-current={profileActive ? "page" : undefined} className="app-navbar-control app-navbar-profile nb-profile flex min-h-11 min-w-0 items-center gap-2 px-2 py-1 text-sm font-bold text-slate-200" aria-label={`${username}${oneVsOneElo != null ? ` ${oneVsOneElo} ELO` : ""}, open profile`}>
                                 <PlayerAvatar name={username} size={30} />
                                 <span className="nb-profile__text">
                                     <span className="nb-profile__name" title={username}>{username}</span>
@@ -317,7 +317,7 @@ function NotificationPanel({
                                             disabled={isPending || blocked}
                                             title={blocked ? blockedMessage : undefined}
                                             onClick={() => void onAccept(invite.inviteId)}
-                                            className="min-h-8 rounded-md border-b-2 border-[#1d6f8a] bg-[#2a9cc4] px-3 text-xs font-bold text-white hover:bg-[#35aed8] disabled:cursor-not-allowed disabled:opacity-50"
+                                            className="min-h-8 rounded-md border-b-2 border-[#155a70] bg-[#1e7fa2] px-3 text-xs font-bold text-white hover:bg-[#1d7b9c] disabled:cursor-not-allowed disabled:opacity-50"
                                         >
                                             {isPending ? "Joining..." : joinLabel}
                                         </button>

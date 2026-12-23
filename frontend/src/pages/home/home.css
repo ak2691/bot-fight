@@ -2,7 +2,7 @@
 .hq-block {
   --hud-display: "Chakra Petch", sans-serif;
   --hq-line: #2a3a45;
-  --hq-muted: #8b98a5;
+  --hq-muted: var(--text-muted, #8b98a5);
   position: relative;
   display: flex;
   width: min(100%, 43rem);
@@ -135,11 +135,11 @@
 .hq-tile__art img { width: 1.75rem; height: 1.75rem; margin-right: -.375rem; border: 1px solid #0e161c; border-radius: 6px; background-color: #182027; object-fit: contain; padding: 2px; }
 .hq-tile__text { display: flex; width: 100%; min-width: 0; flex-direction: column; gap: .125rem; }
 .hq-tile__text strong { font-family: "Chakra Petch", sans-serif; font-size: .9375rem; font-weight: 700; }
-.hq-tile__text small { color: #8b98a5; font-size: 12px; line-height: 1.4; }
+.hq-tile__text small { color: var(--text-muted, #8b98a5); font-size: 12px; line-height: 1.4; }
 .hq-tile__bar { display: block; height: 4px; margin-top: .375rem; overflow: hidden; border-radius: 2px; background-color: #1f2a31; }
 .hq-tile__bar span { display: block; height: 100%; background-color: #f5c518; }
 
-.hq-footer { margin: 1.5rem 0 0; color: #8b98a5; font-size: 13px; text-align: center; }
+.hq-footer { margin: 1.5rem 0 0; color: var(--text-muted, #8b98a5); font-size: 13px; text-align: center; }
 
 .hq-footer__link {
   display: inline;

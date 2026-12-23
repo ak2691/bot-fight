@@ -1,5 +1,6 @@
 package com.example.botfight.controller;
 
+import com.example.botfight.DTO.auth.AccountDeletionRequestDTO;
 import com.example.botfight.DTO.auth.AuthRequestDTO;
 import com.example.botfight.DTO.auth.AuthRequestResponseDTO;
 import com.example.botfight.DTO.auth.AuthUserDTO;
@@ -14,6 +15,7 @@ import com.example.botfight.DTO.auth.PasswordResetStatusDTO;
 import com.example.botfight.DTO.auth.PasswordResetVerificationRequestDTO;
 import com.example.botfight.DTO.auth.PasswordResetVerificationResponseDTO;
 import com.example.botfight.DTO.auth.UsernameRequestDTO;
+import com.example.botfight.service.auth.AccountDeletionService;
 import com.example.botfight.service.auth.AuthException;
 import com.example.botfight.service.auth.AuthService;
 import com.example.botfight.service.auth.GoogleAuthService;
@@ -60,10 +62,16 @@ public class AuthController {
     private final PasswordResetService passwordResetService;
     private final TaskExecutor authRequestExecutor;
     private SingleUserWebSocketSessionRegistry webSocketSessions;
+    private AccountDeletionService accountDeletionService;
 
     @Autowired(required = false)
     public void setWebSocketSessions(SingleUserWebSocketSessionRegistry webSocketSessions) {
         this.webSocketSessions = webSocketSessions;
+    }
+
+    @Autowired(required = false)
+    public void setAccountDeletionService(AccountDeletionService accountDeletionService) {
+        this.accountDeletionService = accountDeletionService;
     }
 
     @Autowired
@@ -217,6 +225,17 @@ public class AuthController {
         AuthUserDTO updatedUser = authService.changePassword(authentication, request, httpRequest);
         rotateSessionId(httpRequest);
         return ResponseEntity.ok(updatedUser);
+    }
+
+    @PostMapping("/delete-account")
+    public ResponseEntity<AuthUserDTO> deleteAccount(
+            Authentication authentication,
+            @RequestBody AccountDeletionRequestDTO request,
+            HttpServletRequest httpRequest) {
+        requireAuthLimits("delete-account", authenticatedEmail(authentication), httpRequest);
+        accountDeletionService.deleteAccount(authentication, request);
+        SecurityContextHolder.clearContext();
+        return ResponseEntity.ok(AuthUserDTO.guest());
     }
 
     @PostMapping("/google/link-existing")

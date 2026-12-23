@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { prefersReducedMotion, subscribeToReducedMotion } from "../accessibility/preferences.js";
 import { useDialogFocus } from "../components/useDialogFocus.js";
 import {
     acceptanceAnnouncementRemaining,
@@ -33,10 +34,7 @@ export default function MatchAcceptanceModal({
     const dialogRef = useRef(null);
     const acceptButtonRef = useRef(null);
     const [animationNowMs, setAnimationNowMs] = useState(() => monotonicEpochNowMs());
-    const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => (
-        typeof window !== "undefined"
-        && window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ));
+    const reduceMotion = useSyncExternalStore(subscribeToReducedMotion, prefersReducedMotion, () => false);
     const closing = remaining <= 0;
     const accepting = acceptanceState === "ACCEPTING";
     const waiting = acceptanceState === "WAITING";
@@ -72,14 +70,7 @@ export default function MatchAcceptanceModal({
     const showOpponentChip = String(mode ?? "").toUpperCase() !== "TWOS" && typeof otherPlayerAccepted === "boolean";
 
     useEffect(() => {
-        const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
-        mediaQuery.addEventListener?.("change", updatePreference);
-        return () => mediaQuery.removeEventListener?.("change", updatePreference);
-    }, []);
-
-    useEffect(() => {
-        if (prefersReducedMotion) {
+        if (reduceMotion) {
             const interval = window.setInterval(
                 () => setAnimationNowMs(monotonicEpochNowMs()),
                 1_000,
@@ -96,7 +87,7 @@ export default function MatchAcceptanceModal({
         return () => {
             if (frameId != null) window.cancelAnimationFrame(frameId);
         };
-    }, [deadlineMs, prefersReducedMotion, visibleStartMs]);
+    }, [deadlineMs, reduceMotion, visibleStartMs]);
 
     useDialogFocus(dialogRef, {
         initialFocusRef: canAccept ? acceptButtonRef : null,
@@ -177,7 +168,7 @@ export default function MatchAcceptanceModal({
                     type="button"
                     onClick={onAccept}
                     disabled={!canAccept}
-                    className={`mt-5 flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-xl border-b-[3px] font-display text-lg font-bold sm:min-h-12 ${acceptedByMe || accepting ? "cursor-default border-[#1a2026] bg-[#1b232a] text-slate-400" : "border-[#1f6b3f] bg-[#2fa866] text-white hover:bg-[#38bd74] disabled:cursor-not-allowed disabled:opacity-60"}`}
+                    className={`mt-5 flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-xl border-b-[3px] font-display text-lg font-bold sm:min-h-12 ${acceptedByMe || accepting ? "cursor-default border-[#1a2026] bg-[#1b232a] text-slate-400" : "border-[#185230] bg-[#247f4d] text-white hover:bg-[#268350] disabled:cursor-not-allowed disabled:opacity-60"}`}
                 >
                     {acceptedByMe || accepting ? "Waiting…" : (
                         <>

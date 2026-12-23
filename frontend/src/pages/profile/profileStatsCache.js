@@ -62,6 +62,15 @@ export function loadCachedProfileStats(profileKey, storage = browserStorage(), n
     }
 }
 
+export function clearCachedProfileStats(profileKey, storage = browserStorage()) {
+    const key = profileStatsStorageKey(profileKey);
+    try {
+        if (key) storage?.removeItem(key);
+    } catch {
+        // Nothing to clear when storage is unavailable.
+    }
+}
+
 export function cacheProfileStats(profileKey, queueStats, storage = browserStorage(), now = Date.now()) {
     const normalized = normalizeProfileQueueStats(queueStats);
     const key = profileStatsStorageKey(profileKey);

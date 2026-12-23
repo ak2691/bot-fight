@@ -52,7 +52,7 @@
   border-radius: 10px;
   padding: 0 .75rem;
   background-color: #0b1217;
-  color: #8b98a5;
+  color: var(--text-muted, #8b98a5);
   transition: width 150ms ease, border-color 150ms ease;
 }
 
@@ -147,7 +147,7 @@
     align-items: center;
     justify-content: center;
     gap: 2px;
-    color: #8b98a5;
+    color: var(--text-muted, #8b98a5);
     font: 500 11px "IBM Plex Sans", system-ui, sans-serif;
     text-decoration: none;
   }

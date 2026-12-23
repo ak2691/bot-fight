@@ -13,6 +13,7 @@ const expectedCreators = [
     "Frostwindz",
     "SpikerMan",
     "codemanu",
+    "Helton Yan",
 ];
 
 test("credits creator names remain exact, unique, and ordered", () => {
@@ -20,12 +21,16 @@ test("credits creator names remain exact, unique, and ordered", () => {
     assert.equal(new Set(CREDIT_CREATORS).size, expectedCreators.length);
 });
 
+test("attribution licences are shown: CC BY requires the author, source and licence", () => {
+    const page = readFileSync(new URL("./CreditsPage.jsx", import.meta.url), "utf8");
+    assert.match(page, /heltonyan\.itch\.io\/pixelcombat/);
+    assert.match(page, /creativecommons\.org\/licenses\/by\/4\.0/);
+});
+
 test("credits route is wired to the page and home navigation", () => {
     const appSource = readFileSync(new URL("../../App.jsx", import.meta.url), "utf8");
-    const authLayoutSource = readFileSync(new URL("../auth/AuthLayout.jsx", import.meta.url), "utf8");
-    const homeSource = readFileSync(new URL("../home/HomePage.jsx", import.meta.url), "utf8");
+    const linksSource = readFileSync(new URL("../../components/LegalLinks.jsx", import.meta.url), "utf8");
 
     assert.match(appSource, new RegExp(`path=["']${CREDITS_ROUTE}["']`));
-    assert.match(authLayoutSource, new RegExp(`to=["']${CREDITS_ROUTE}["']`));
-    assert.match(homeSource, new RegExp(`to=["']${CREDITS_ROUTE}["']`));
+    assert.ok(linksSource.includes(`"${CREDITS_ROUTE}"`));
 });

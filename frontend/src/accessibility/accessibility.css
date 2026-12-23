@@ -1,0 +1,49 @@
+/* Player accessibility settings (attributes set by preferences.js) plus the skip link and keyboard focus ring. */
+.skip-link {
+  position: fixed;
+  top: .5rem;
+  left: .5rem;
+  z-index: 200;
+  border-radius: 8px;
+  padding: .625rem 1rem;
+  background-color: #5fd4f0;
+  color: #0b1217;
+  font: 600 14px "IBM Plex Sans", system-ui, sans-serif;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus { transform: none; }
+[data-skip-target]:focus { outline: none; }
+
+/* Many components remove the browser outline; keyboard users always need one on controls. Text fields show a border instead. */
+:is(a, button, select, summary, [role="button"], [role="switch"], [role="option"], [role="menuitem"], [tabindex="0"], input:is([type="checkbox"], [type="radio"], [type="range"])):focus-visible {
+  outline: 2px solid #5fd4f0 !important;
+}
+
+/* Same effect as the operating system setting, for every page. */
+html[data-reduce-motion] *,
+html[data-reduce-motion] *::before,
+html[data-reduce-motion] *::after {
+  animation: none !important;
+  scroll-behavior: auto !important;
+  transition: none !important;
+}
+
+html[data-reduce-motion] :is(.hq-progress span, .arena-loading-indeterminate) { width: 100%; opacity: .6; }
+
+html[data-high-contrast] {
+  --text-muted: #e2e8f0;
+  --color-slate-600: #a9b6c1;
+  --color-slate-500: #d4dce3;
+  --color-slate-400: #e2e8f0;
+  --color-border-lo: #a9b6c1;
+}
+
+html[data-high-contrast] [class*="text-[#8b98a5]"] { color: #e2e8f0; }
+html[data-high-contrast] :is(input, select, textarea) { border-color: #a9b6c1 !important; }
+html[data-high-contrast] ::placeholder { color: #cbd5e1 !important; opacity: 1; }
+html[data-high-contrast] :is(.auth-panel, .hq-block, .hq-tile, .pf-card, .pf-settings, .credits-item, .a11y-row) { border-color: #a9b6c1; }
+html[data-high-contrast] :is(input, textarea):focus-visible { outline: 2px solid #ffffff !important; }
+
+html[data-underline-links] a { text-decoration: underline !important; text-underline-offset: 2px; }

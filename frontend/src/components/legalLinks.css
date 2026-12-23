@@ -1,0 +1,19 @@
+.legal-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1rem; margin-top: .75rem; }
+
+.legal-links a {
+  display: inline-flex;
+  min-height: 1.75rem;
+  align-items: center;
+  color: var(--text-muted, #8b98a5);
+  font: 12px "IBM Plex Sans", system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.legal-links a:hover { color: #e6edf3; text-decoration: underline; }
+
+.legal-consent { margin: .875rem 0 0; color: var(--text-muted, #8b98a5); font-size: 12px; line-height: 1.5; text-align: center; }
+.legal-consent a { color: #5fd4f0; text-decoration: underline; }
+
+@media (max-width: 639px) {
+  .legal-links a { min-height: 2.75rem; }
+}

@@ -11,7 +11,7 @@ import AppNavbar from "../../components/AppNavbar";
 import ProfileLink from "../../components/ProfileLink.jsx";
 import SpinningBotFace from "../../components/SpinningBotFace.jsx";
 import { useDialogFocus } from "../../components/useDialogFocus.js";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import {
     createProfileRetryTokenBucket,
     PROFILE_RETRY_REFILL_INTERVAL_MS,
@@ -36,6 +36,8 @@ import {
     teamColorKey,
     teamColorLabel,
 } from "./profileMatchFormat.js";
+import DeleteAccountSetting from "./DeleteAccountSetting.jsx";
+import { clearCachedProfileStats } from "./profileStatsCache.js";
 import "./profile.css";
 import {
     normalizeAddRootShortcut,
@@ -108,7 +110,7 @@ function appendUniqueSolvedPuzzles(current, next) {
 }
 
 export default function ProfilePage() {
-    const { user, isGuest, updateUsername, updateAboutMe, changePassword, logout } = useAuth();
+    const { user, isGuest, updateUsername, updateAboutMe, changePassword, deleteAccount, logout } = useAuth();
     const { hideInvitesFrom } = useNotifications();
     const navigate = useNavigate();
     const { username: routeUsername } = useParams();
@@ -344,6 +346,13 @@ export default function ProfilePage() {
         navigate("/login", { replace: true });
     }, [logout, navigate]);
 
+    const handleDeleteAccount = useCallback(async (confirmation) => {
+        const profileKey = user?.id ?? user?.username;
+        await deleteAccount(confirmation);
+        clearCachedProfileStats(profileKey);
+        navigate("/login", { replace: true });
+    }, [deleteAccount, navigate, user?.id, user?.username]);
+
     const toggleBlock = useCallback(async () => {
         if (!viewedUsername || isOwner || blockState === "loading" || blockState === "saving"
             || blockRequestRef.current.route !== viewedUsername
@@ -400,6 +409,7 @@ export default function ProfilePage() {
                         onUsernameSaved={saveUsername}
                         onPasswordSaved={savePassword}
                         onLogout={handleLogout}
+                        onDeleteAccount={handleDeleteAccount}
                         onOpenMatches={() => setIsMatchesModalOpen(true)}
                         onOpenMatchDetails={setSelectedMatch}
                         canBlock={!isOwner}
@@ -488,6 +498,7 @@ function ProfileContent({
     onUsernameSaved,
     onPasswordSaved,
     onLogout,
+    onDeleteAccount,
     onOpenMatches,
     onOpenMatchDetails,
     canBlock,
@@ -566,11 +577,15 @@ function ProfileContent({
                     <UsernameSetting username={profile.username} onSave={onUsernameSaved} />
                     <SignInSetting hasPassword={hasPassword} googleLinked={googleLinked} googleStatus={googleStatus} onSave={onPasswordSaved} />
                     <AddRootShortcutSetting />
+                    <SettingsRow label="Accessibility" action={<Link to="/accessibility" className="pf-btn">Open</Link>}>
+                        <p className="pf-row__hint">Motion, contrast and link options.</p>
+                    </SettingsRow>
                     <div className="pf-settings__footer">
                         <button type="button" onClick={() => void onLogout()} className="pf-link pf-link--danger">
                             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /></svg>
                             Log out
                         </button>
+                        <DeleteAccountSetting username={profile.username} hasPassword={hasPassword} onDelete={onDeleteAccount} />
                     </div>
                 </section>
             )}

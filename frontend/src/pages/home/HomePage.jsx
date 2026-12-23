@@ -1,7 +1,8 @@
 import { useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import AppNavbar from "../../components/AppNavbar";
 import FloatingLogicBackground from "../../components/FloatingLogicBackground";
+import LegalLinks from "../../components/LegalLinks.jsx";
 import { useAuth } from "../../auth/auth-context";
 import { loadAbilityCatalogue, loadConditionalCatalogue, loadMatch, loadProfile, loadTutorial } from "../../routeLoaders";
 import { AbilityTileArt, ConditionalsTileIcon, PuzzleTileIcon } from "../../components/exploreTileArt.jsx";
@@ -79,9 +80,8 @@ export default function HomePage({ activeMatch = false, activeMatchId = null }) 
                 <p className="hq-footer">
                     New to Bot Fight?{" "}
                     <button type="button" onClick={() => navigate("/tutorial")} className="hq-footer__link" aria-label="Open tutorial">Start the tutorial</button>
-                    {" · "}
-                    <Link to="/credits" className="hq-footer__link">Credits</Link>
                 </p>
+                <LegalLinks />
             </section>
         </main>
     );

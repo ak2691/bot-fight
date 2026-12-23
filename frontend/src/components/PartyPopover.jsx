@@ -288,7 +288,7 @@ export default function PartyPopover({ onOpen = null }) {
                                     <button
                                         type="submit"
                                         disabled={!partyUsername.trim() || partyAction !== null}
-                                        className="min-h-9 rounded-lg border-b-[3px] border-[#1d6f8a] bg-[#2a9cc4] px-3.5 font-display text-xs font-bold text-white hover:bg-[#35aed8] disabled:cursor-not-allowed disabled:opacity-50"
+                                        className="min-h-9 rounded-lg border-b-[3px] border-[#155a70] bg-[#1e7fa2] px-3.5 font-display text-xs font-bold text-white hover:bg-[#1d7b9c] disabled:cursor-not-allowed disabled:opacity-50"
                                     >
                                         {partyAction === "invite" ? "..." : "Invite"}
                                     </button>

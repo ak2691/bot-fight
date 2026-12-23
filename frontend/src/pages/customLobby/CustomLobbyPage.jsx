@@ -123,7 +123,7 @@ function CustomLobbySettingsModal({ roundSeconds, onRoundSecondsChange, onClose,
                     </div>
                     <footer className="flex justify-end gap-2 border-t border-[#262c33] px-5 py-3.5">
                         <button type="button" onClick={onClose} disabled={saving} className="h-10 rounded-lg border border-[#2d353c] bg-[#12181d] px-4 text-sm font-semibold text-slate-200 hover:bg-white/[.06] disabled:cursor-wait disabled:opacity-50">Cancel</button>
-                        <button type="submit" disabled={saving} className="h-10 rounded-lg border-b-[3px] border-[#0f5f78] bg-[#2088ac] px-6 font-display text-sm font-bold text-white hover:brightness-110 disabled:cursor-wait disabled:opacity-50">{saving ? "SAVING..." : "SAVE"}</button>
+                        <button type="submit" disabled={saving} className="h-10 rounded-lg border-b-[3px] border-[#0f5f78] bg-[#1d7b9c] px-6 font-display text-sm font-bold text-white hover:brightness-110 disabled:cursor-wait disabled:opacity-50">{saving ? "SAVING..." : "SAVE"}</button>
                     </footer>
                 </form>
             </section>
@@ -523,7 +523,7 @@ export default function CustomLobbyPage() {
                                     <form onSubmit={invitePlayer} className="flex min-w-0 flex-1 items-center gap-2 lg:w-72 lg:flex-none">
                                         <label className="sr-only" htmlFor="custom-lobby-invite-username">Invite player</label>
                                         <input id="custom-lobby-invite-username" type="text" value={inviteUsername} onChange={(event) => setInviteUsername(event.target.value)} maxLength={20} placeholder="Invite by username" autoComplete="off" className="h-9 min-w-0 flex-1 rounded-md border border-[#262c33] bg-[#0b0f12] px-3 text-xs text-white outline-none placeholder:text-slate-500 focus:border-cyan-400" />
-                                        <button type="submit" disabled={!inviteUsername.trim() || action !== null || rankedParticipationActive} className="custom-lobby-invite-button h-9 shrink-0 rounded-lg border-b-[3px] border-[#1d6f8a] bg-[#2a9cc4] px-3.5 font-display text-xs font-bold text-white hover:bg-[#35aed8] disabled:cursor-not-allowed disabled:opacity-50">{action === "invite" ? "Inviting..." : "Invite"}</button>
+                                        <button type="submit" disabled={!inviteUsername.trim() || action !== null || rankedParticipationActive} className="custom-lobby-invite-button h-9 shrink-0 rounded-lg border-b-[3px] border-[#155a70] bg-[#1e7fa2] px-3.5 font-display text-xs font-bold text-white hover:bg-[#1d7b9c] disabled:cursor-not-allowed disabled:opacity-50">{action === "invite" ? "Inviting..." : "Invite"}</button>
                                     </form>
                                 )}
                                 <button type="button" onClick={() => { setError(null); setSettingsOpen(true); }} disabled={action !== null} aria-label="Open custom lobby settings" title="Custom lobby settings" className="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-[#262c33] bg-[#12181d] text-slate-300 hover:border-cyan-400/60 hover:text-cyan-200 disabled:cursor-wait disabled:opacity-50">
@@ -542,7 +542,7 @@ export default function CustomLobbyPage() {
                     )}
                     {loadState === "empty" && (
                         <div className="mt-10 flex flex-1 items-center justify-center">
-                            <button type="button" onClick={createLobby} disabled={action !== null || rankedParticipationActive} className="h-12 rounded-lg border-b-[3px] border-[#1d6f8a] bg-[#2a9cc4] px-6 font-display text-sm font-bold text-white hover:bg-[#35aed8] disabled:cursor-wait disabled:opacity-50">{action === "create" ? "Creating..." : "Create custom lobby"}</button>
+                            <button type="button" onClick={createLobby} disabled={action !== null || rankedParticipationActive} className="h-12 rounded-lg border-b-[3px] border-[#155a70] bg-[#1e7fa2] px-6 font-display text-sm font-bold text-white hover:bg-[#1d7b9c] disabled:cursor-wait disabled:opacity-50">{action === "create" ? "Creating..." : "Create custom lobby"}</button>
                         </div>
                     )}
                     {lobby && (
@@ -637,7 +637,7 @@ export default function CustomLobbyPage() {
                             <button type="button" onClick={leaveLobby} disabled={action !== null} className="text-xs font-semibold text-rose-400 hover:text-rose-300 disabled:cursor-wait disabled:opacity-50">Leave lobby</button>
                             {isOwner && (
                                 <span title={canStart ? undefined : (startDisabledReason ?? undefined)} className="block">
-                                    <button type="button" onClick={startMatch} disabled={!canStart} className="custom-lobby-start-button h-11 rounded-lg border-b-[3px] border-[#1f6b3f] bg-[#2fa866] px-6 font-display text-sm font-bold tracking-wide text-white hover:bg-[#38bd74] disabled:cursor-not-allowed disabled:opacity-45">{action === "start" ? "STARTING..." : "START MATCH"}</button>
+                                    <button type="button" onClick={startMatch} disabled={!canStart} className="custom-lobby-start-button h-11 rounded-lg border-b-[3px] border-[#185230] bg-[#247f4d] px-6 font-display text-sm font-bold tracking-wide text-white hover:bg-[#268350] disabled:cursor-not-allowed disabled:opacity-45">{action === "start" ? "STARTING..." : "START MATCH"}</button>
                                 </span>
                             )}
                         </div>

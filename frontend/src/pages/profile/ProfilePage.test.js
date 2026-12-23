@@ -37,7 +37,7 @@ export default {};`;
     case "react/jsx-runtime":
         return "export const jsx=(t,p)=>({t,p});export const jsxs=jsx;export const Fragment='f';";
     case "react-router-dom":
-        return `export const useNavigate=()=>()=>{};export const useParams=()=>globalThis.__params;`;
+        return `export const useNavigate=()=>()=>{};export const Link=()=>null;export const useParams=()=>globalThis.__params;`;
     case "../../auth/auth-context":
         return `export const useAuth=()=>({user:globalThis.__authUser,isGuest:false});`;
     case "../../notifications/notification-context":

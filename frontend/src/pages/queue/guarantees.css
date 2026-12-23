@@ -1,6 +1,6 @@
 /* Guaranteed offers: the three per-round slots shared by the home page and the custom lobby. */
 .hq-guarantees__title { margin: 0 0 .5rem; color: #e6edf3; font-size: 13px; font-weight: 600; }
-.hq-guarantees__title span { color: #8b98a5; font-weight: 400; }
+.hq-guarantees__title span { color: var(--text-muted, #8b98a5); font-weight: 400; }
 
 .hq-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
 .hq-slots__caption { display: none; }
@@ -42,13 +42,13 @@
 .hq-slot__unknown { color: #6b7886; font-family: "Chakra Petch", sans-serif; font-size: .9375rem; font-weight: 700; }
 
 .hq-slot__text { display: flex; min-width: 0; flex-direction: column; }
-.hq-slot__text small { color: #8b98a5; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; }
+.hq-slot__text small { color: var(--text-muted, #8b98a5); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; }
 .hq-slot__text strong { overflow: hidden; color: #e6edf3; font-family: "Chakra Petch", sans-serif; font-size: .8125rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Phones: slots become 44px squares with a compact caption. */
 @media (max-width: 639px) {
   .hq-slots { grid-template-columns: repeat(3, 2.75rem) auto; align-items: center; gap: .5rem; }
-  .hq-slots__caption { display: inline; color: #8b98a5; font-size: 11px; }
+  .hq-slots__caption { display: inline; color: var(--text-muted, #8b98a5); font-size: 11px; }
 
   .hq-slot { width: 2.75rem; height: 2.75rem; justify-content: center; padding: 0; }
   .hq-slot__icon { width: 100%; height: 100%; border-radius: 9px; }

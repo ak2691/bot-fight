@@ -16,14 +16,11 @@ import {
     previewPath,
     steeringHeading,
 } from "./angleGuideMath.js";
+import { prefersReducedMotion } from "../../../accessibility/preferences.js";
 import "./angleGuide.css";
 
 const COMPASS = [["N", 0], ["E", 90], ["S", 180], ["W", 270]];
 const GRID_LINES = Array.from({ length: 9 }, (_, index) => (index + 1) * 30);
-
-function prefersReducedMotion() {
-    return typeof window !== "undefined" && Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-}
 
 function Shell({ titleId, title, onClose, closeLabel, headerExtra = null, children }) {
     const dialogRef = useRef(null);

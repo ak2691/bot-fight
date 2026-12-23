@@ -4,6 +4,7 @@ import { useAuth } from "../../auth/auth-context";
 import { apiUrl } from "../../config/api";
 import { passwordError, userFacingAuthError, usernameError } from "../../auth/validation";
 import { isServerUnavailable, LOGIN_SERVER_DOWN_MESSAGE } from "../../auth/serverError.js";
+import { LegalConsent } from "../../components/LegalLinks.jsx";
 import AuthLayout from "./AuthLayout";
 import { AuthBanner, AuthDivider, AuthPasswordField, AuthTextField } from "./AuthFields.jsx";
 import googleIconUrl from "../../assets/googleicon.png";
@@ -215,11 +216,13 @@ function UsernameSetupCard({ username, setUsername, error, isSubmitting, onSubmi
                     required
                     placeholder="Choose your username"
                     helper="3–20 letters, numbers, underscores or hyphens"
+                    aria-describedby={error ? "google-username-error" : undefined}
                 />
                 <button type="submit" disabled={isSubmitting} className="auth-primary-button">
                     {isSubmitting ? "Saving" : "Save username"}
                 </button>
             </form>
+            <LegalConsent />
         </section>
     );
 }

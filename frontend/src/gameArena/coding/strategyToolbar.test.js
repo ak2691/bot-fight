@@ -375,7 +375,7 @@ test("both angle helps open one movement direction dialog, on Relative for Direc
     assert.match(dialog, /title="Movement direction"/);
     assert.match(dialog, />Relative<\/button>/);
     assert.match(dialog, />Absolute<\/button>/);
-    assert.match(dialog, /prefers-reduced-motion: reduce/);
+    assert.match(dialog, /if \(prefersReducedMotion\(\)\)/);
     assert.match(dialog, /title="Landing rotation"/);
     assert.doesNotMatch(dialog, /·/);
 });

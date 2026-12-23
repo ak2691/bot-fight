@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { prefersReducedMotion } from "../../accessibility/preferences.js";
 import FloatingLogicBackground from "../../components/FloatingLogicBackground";
+import LegalLinks, { LegalConsent } from "../../components/LegalLinks.jsx";
 import landingVideoUrl from "../../assets/landingpage/newlandingpagevid-compressed.mp4";
 import landingPosterUrl from "../../assets/landingpage/newlandingpagevid-poster.webp";
 import "./auth.css";
@@ -46,8 +48,7 @@ export default function AuthLayout({ title, subtitle, children, footer, showBran
     const hasMobileBar = showcase && showPanel && typeof onPlayAsGuest === "function";
     const barVisible = useMobileBarVisibility(panelRef, hasMobileBar);
     const scrollToCard = () => {
-        const reduceMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-        panelRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        panelRef.current?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
     };
     return (
         <main className="auth-shell home-grid home-dashboard flex min-h-screen items-center justify-center overflow-x-clip px-4 py-8 font-ui text-ink-hi sm:px-6 sm:py-10">
@@ -84,9 +85,10 @@ export default function AuthLayout({ title, subtitle, children, footer, showBran
 
                                 {children}
 
+                                {showcase && <LegalConsent />}
                                 {footer && <div className="auth-panel__footer">{footer}</div>}
                             </section>
-                            <Link className="auth-credits" to="/credits">Credits</Link>
+                            <LegalLinks className="auth-legal" />
                         </>
                     ) : children}
                 </div>
@@ -108,14 +110,28 @@ export default function AuthLayout({ title, subtitle, children, footer, showBran
 }
 
 function AuthShowcase() {
+    const videoRef = useRef(null);
+    // The clip loops, so players who asked for less motion start on the still poster and everyone can pause it.
+    const [autoPlay] = useState(() => !prefersReducedMotion());
+    const [isPlaying, setIsPlaying] = useState(autoPlay);
+    const togglePlayback = () => {
+        const video = videoRef.current;
+        if (!video) return;
+        if (video.paused) void video.play().catch(() => {});
+        else video.pause();
+    };
+
     return (
         <section className="auth-showcase" aria-label="About Bot Fight">
             <p className="auth-tagline"><span>Program your bot.</span>{" "}<span>Watch it battle.</span></p>
 
             <div className="auth-video-frame">
                 <video
+                    ref={videoRef}
                     className="auth-video"
-                    autoPlay
+                    autoPlay={autoPlay}
+                    onPlay={() => setIsPlaying(true)}
+                    onPause={() => setIsPlaying(false)}
                     muted
                     loop
                     playsInline
@@ -125,6 +141,11 @@ function AuthShowcase() {
                 >
                     <source src={landingVideoUrl} type="video/mp4" />
                 </video>
+                <button type="button" className="auth-video-toggle" onClick={togglePlayback} aria-label={isPlaying ? "Pause preview video" : "Play preview video"}>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                        {isPlaying ? <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /> : <path d="M8 5v14l11-7z" />}
+                    </svg>
+                </button>
             </div>
 
             <ol className="auth-steps" aria-label="How Bot Fight works">

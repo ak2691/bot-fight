@@ -80,7 +80,7 @@
 .puzzle-page .puzzle-list-row:hover { background: #203b43; }
 .puzzle-page .puzzle-list-row:hover .puzzle-row-number { color: #93ecf2; }
 
-.credits-page { background: #111b21; }
+.info-page { background: #111b21; }
 
 .profile-page { --profile-accent: #83dbe5; }
 .profile-page [class~="text-cyan-300"],

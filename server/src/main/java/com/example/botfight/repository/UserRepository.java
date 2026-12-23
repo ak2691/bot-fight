@@ -27,12 +27,14 @@ public interface UserRepository extends JpaRepository<AppUser, UUID> {
             select u from AppUser u
             where u.guest = false
               and u.emailVerified = true
+              and u.normalizedEmail not like '%@deleted.invalid'
               and lower(u.username) like lower(concat('%', :username, '%'))
             """,
             countQuery = """
             select count(u) from AppUser u
             where u.guest = false
               and u.emailVerified = true
+              and u.normalizedEmail not like '%@deleted.invalid'
               and lower(u.username) like lower(concat('%', :username, '%'))
             """)
     Page<AppUser> searchVerifiedNonGuestByUsernameSubstring(

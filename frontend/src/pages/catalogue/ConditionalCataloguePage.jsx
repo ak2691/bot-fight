@@ -186,7 +186,7 @@ export default function ConditionalCataloguePage() {
                                                 {variable.unit && <span className="text-[11px] text-slate-500">{variable.unit}</span>}
                                             </div>
                                             <p className="mt-1 text-xs leading-5 text-slate-400">{describeVariable(variable)}</p>
-                                            {extras.length > 0 && <p className="mt-0.5 text-[11px] text-slate-600">{extras.join(" · ")}</p>}
+                                            {extras.length > 0 && <p className="mt-0.5 text-[11px] text-slate-400">{extras.join(" · ")}</p>}
                                         </article>
                                     );
                                 })}

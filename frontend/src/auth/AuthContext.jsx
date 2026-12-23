@@ -163,6 +163,18 @@ export function AuthProvider({ children }) {
         return updatedUser;
     }, []);
 
+    const deleteAccount = useCallback(async ({ password, username }) => {
+        const guest = await authFetch("/api/auth/delete-account", {
+            method: "POST",
+            body: JSON.stringify({ password, username }),
+        });
+        authRevisionRef.current += 1;
+        setAuthError(null);
+        setUser(guest);
+        setIsLoading(false);
+        return guest;
+    }, []);
+
     const linkGoogleAccount = useCallback(async ({ email, password }) => {
         const linkedUser = await authFetch("/api/auth/google/link-existing", {
             method: "POST",
@@ -235,13 +247,14 @@ export function AuthProvider({ children }) {
         passwordResetStatus,
         resetPassword,
         changePassword,
+        deleteAccount,
         linkGoogleAccount,
         completeGoogleUsername,
         updateUsername,
         updateAboutMe,
         logout,
         refreshUser,
-    }), [user, isLoading, authError, login, playAsGuest, register, verifyEmail, resendVerification, requestPasswordReset, verifyPasswordReset, passwordResetStatus, resetPassword, changePassword, linkGoogleAccount, completeGoogleUsername, updateUsername, updateAboutMe, logout, refreshUser]);
+    }), [user, isLoading, authError, login, playAsGuest, register, verifyEmail, resendVerification, requestPasswordReset, verifyPasswordReset, passwordResetStatus, resetPassword, changePassword, deleteAccount, linkGoogleAccount, completeGoogleUsername, updateUsername, updateAboutMe, logout, refreshUser]);
 
     return (
         <AuthContext.Provider value={value}>

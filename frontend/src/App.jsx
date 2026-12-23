@@ -14,6 +14,10 @@ import RegisterPage from './pages/auth/RegisterPage'
 import ServerErrorPage from './pages/ServerErrorPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import CreditsPage from './pages/credits/CreditsPage'
+import PrivacyPage from './pages/legal/PrivacyPage.jsx'
+import TermsPage from './pages/legal/TermsPage.jsx'
+import AccessibilityPage from './pages/legal/AccessibilityPage.jsx'
+import RouteAccessibility from './accessibility/RouteAccessibility.jsx'
 import VerifyEmailPage from './pages/auth/VerifyEmailPage'
 import ForgotPasswordPage from './pages/auth/ForgotPasswordPage'
 import ResetPasswordPage from './pages/auth/ResetPasswordPage'
@@ -40,6 +44,7 @@ function App() {
   return (
 
     <BrowserRouter>
+      <RouteAccessibility />
       <AuthProvider>
         <NotificationsProvider>
           <MatchmakingProvider>
@@ -68,6 +73,9 @@ function App() {
               path="/credits"
               element={<CreditsPage />}
             />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/accessibility" element={<AccessibilityPage />} />
             <Route
               path="/practice"
               element={(

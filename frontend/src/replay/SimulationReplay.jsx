@@ -607,11 +607,11 @@ function MatchFinishedCard({
 
             <div className="space-y-2">
                 {onReturnToLobby ? (
-                    <button type="button" onClick={onReturnToLobby} className="flex min-h-12 w-full items-center justify-center rounded-xl border-b-[3px] border-[#1f6b3f] bg-[#2fa866] font-display text-base font-bold text-white hover:bg-[#38bd74]">
+                    <button type="button" onClick={onReturnToLobby} className="flex min-h-12 w-full items-center justify-center rounded-xl border-b-[3px] border-[#185230] bg-[#247f4d] font-display text-base font-bold text-white hover:bg-[#268350]">
                         RETURN TO LOBBY
                     </button>
                 ) : !isCustomMatch && onQueueAgain && (
-                    <button type="button" onClick={onQueueAgain} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-b-[3px] border-[#1f6b3f] bg-[#2fa866] font-display text-base font-bold text-white hover:bg-[#38bd74]">
+                    <button type="button" onClick={onQueueAgain} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-b-[3px] border-[#185230] bg-[#247f4d] font-display text-base font-bold text-white hover:bg-[#268350]">
                         QUEUE AGAIN
                     </button>
                 )}

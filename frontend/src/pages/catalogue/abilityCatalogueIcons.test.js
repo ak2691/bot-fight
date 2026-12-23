@@ -74,7 +74,7 @@ test("ability details can launch a practice room preset", () => {
 
     assert.match(catalogue, /onTestAbility = null/);
     assert.match(catalogue, /Test in practice/);
-    assert.match(catalogue, /bg-\[#2fa866\]/);
+    assert.match(catalogue, /bg-\[#247f4d\]/);
     assert.match(catalogue, /navigate\(`\/practice\?ability=\$\{encodeURIComponent\(ability\.id\)\}`\)/);
     assert.match(arena, /findAbilityTestingPreset/);
     assert.match(arena, /buildAbilityTestingArenaShapes\(catalogueAbilityTestingPreset\)/);
